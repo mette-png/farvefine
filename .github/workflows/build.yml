@@ -10,9 +10,27 @@ jobs:
         with:
           java-version: '25'
           distribution: 'microsoft'
-      - run: chmod +x ./gradlew
-      - run: ./gradlew build
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.8.2'
+      - name: Byg
+        run: |
+          fil=$(find . -name settings.gradle | head -n 1)
+          if [ -z "$fil" ]; then
+            echo "FEJL: settings.gradle mangler. Disse filer findes:"
+            find . -type f -not -path './.git/*'
+            exit 1
+          fi
+          cd "$(dirname "$fil")"
+          for f in build.gradle gradle.properties src/main/resources/fabric.mod.json src/client/java/dk/graaverden/client/Farvefilter.java; do
+            if [ ! -f "$f" ]; then
+              echo "FEJL: $f mangler. Disse filer findes:"
+              find . -type f -not -path './.git/*'
+              exit 1
+            fi
+          done
+          gradle build
       - uses: actions/upload-artifact@v7
         with:
           name: graaverden-mod
-          path: build/libs/
+          path: '**/build/libs/*.jar'

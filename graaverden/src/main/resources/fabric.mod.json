@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "graaverden",
+	"version": "${version}",
+	"name": "Gråverden",
+	"description": "Verden har mistet sine farver. Klar udfordringerne og lås dem op igen, en efter en.",
+	"license": "MIT",
+	"icon": "assets/graaverden/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["dk.graaverden.Graaverden"],
+		"client": ["dk.graaverden.client.GraaverdenClient"]
+	},
+	"mixins": [
+		{ "config": "graaverden.client.mixins.json", "environment": "client" }
+	],
+	"depends": {
+		"fabricloader": ">=0.18.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
